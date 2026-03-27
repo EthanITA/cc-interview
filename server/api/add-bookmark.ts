@@ -1,14 +1,9 @@
+import type { Bookmark } from "#shared/types";
+
 interface BookmarkBody {
   url: string;
   title?: string;
   tags?: string[];
-}
-
-export interface Bookmark {
-  url: string;
-  title: string;
-  savedAt: string;
-  tags: string[];
 }
 
 const bookmarks: Bookmark[] = [];
@@ -24,7 +19,7 @@ async function fetchTitle(url: string): Promise<string> {
 }
 
 export default defineEventHandler(async (event) => {
-  const { url } = await readBody<BookmarkBody>(event);
+  const { url, title, tags = [] } = await readBody<BookmarkBody>(event);
 
   if (!url || typeof url !== "string") {
     throw createError({
@@ -39,7 +34,7 @@ export default defineEventHandler(async (event) => {
     url,
     title: resolvedTitle,
     savedAt: new Date().toISOString(),
-    tags: [],
+    tags,
   };
 
   bookmarks.push(bookmark);
