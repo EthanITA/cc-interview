@@ -1,9 +1,9 @@
 import type { Bookmark } from "#shared/types";
+import { classifyBookmark } from "../utils/inference";
 
 interface BookmarkBody {
   url: string;
   title?: string;
-  tags?: string[];
 }
 
 interface PageMetadata {
@@ -31,7 +31,7 @@ async function fetchMetadata(url: string): Promise<PageMetadata> {
 }
 
 export default defineEventHandler(async (event) => {
-  const { url, title, tags = [] } = await readBody<BookmarkBody>(event);
+  const { url } = await readBody<BookmarkBody>(event);
 
   if (!url || typeof url !== "string") {
     throw createError({
@@ -42,6 +42,7 @@ export default defineEventHandler(async (event) => {
 
   const meta = await fetchMetadata(url);
   const resolvedTitle = title?.trim() || meta.title;
+  const tags = await classifyBookmark(url, resolvedTitle, meta.description);
 
   const bookmark: Bookmark = {
     url,
