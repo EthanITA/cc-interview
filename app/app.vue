@@ -24,38 +24,7 @@
           </div>
         </div>
       </div>
-
-      <div v-if="bookmarks.length" class="flex flex-col gap-3">
-        <div
-          v-for="b in bookmarks"
-          :key="b.url + b.savedAt"
-          class="card bg-base-100 shadow-sm"
-        >
-          <div class="card-body gap-1">
-            <a
-              :href="b.url"
-              target="_blank"
-              class="card-title text-base text-primary hover:underline"
-            >
-              {{ b.title }}
-            </a>
-            <p class="truncate text-sm text-muted">{{ b.url }}</p>
-            <div class="mt-2 flex flex-wrap items-center gap-2">
-              <span class="text-xs text-subtle">{{
-                new Date(b.savedAt).toLocaleDateString()
-              }}</span>
-              <span
-                v-for="tag in b.tags"
-                :key="tag"
-                class="badge badge-soft badge-primary text-xs"
-                >{{ tag }}</span
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p v-else class="text-center text-sm text-subtle">No bookmarks yet.</p>
+      <BookmarksTable :bookmarks="bookmarks" />
     </div>
   </div>
 </template>
