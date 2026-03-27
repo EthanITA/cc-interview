@@ -21,7 +21,9 @@ async function fetchMetadata(url: string): Promise<PageMetadata> {
       html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]?.trim() ||
       url;
     const description =
-      html.match(/<meta[^>]+property="og:description"[^>]+content="([^"]+)"/i)?.[1] ||
+      html.match(
+        /<meta[^>]+property="og:description"[^>]+content="([^"]+)"/i,
+      )?.[1] ||
       html.match(/<meta[^>]+name="description"[^>]+content="([^"]+)"/i)?.[1] ||
       "";
     return { title, description };
@@ -41,7 +43,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const meta = await fetchMetadata(url);
-  const resolvedTitle = title?.trim() || meta.title;
+  const resolvedTitle = meta.title;
   const tags = await classifyBookmark(url, resolvedTitle, meta.description);
 
   const bookmark: Bookmark = {
